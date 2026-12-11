@@ -1,12 +1,12 @@
 import calendar
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple, TypedDict
+from typing import Dict, List, NotRequired, Optional, Tuple, TypedDict
 
 from restapi.config import DATA_PATH
 from restapi.env import Env
 from restapi.utilities.logs import log
-from datetime import datetime
 
 WINDY_MULTILAYER_DATA_PATH = Path(Env.get("WINDY_MULTILAYER_DATA_PATH", "/windy"))
 RUNS = ["00", "12"]
@@ -51,6 +51,8 @@ class DatasetType(TypedDict):
     end_offset: int
     step: int
     boundaries: Boundaries
+    # suffix of the Meteograms-<run>-<suffix> folder, if the dataset has meteograms
+    meteograms: NotRequired[str]
 
 
 DATASETS: Dict[str, DatasetType] = {
@@ -107,16 +109,14 @@ DATASETS: Dict[str, DatasetType] = {
         "start_offset": 0,
         "end_offset": 72,
         "step": 1,
+        "meteograms": "ICON_2I",
         "boundaries": {
             "SW": (
                 33.69,
                 2.9875,
             ),
-            "NE": (
-                48.91,
-                22.0125
-            ),
-        }
+            "NE": (48.91, 22.0125),
+        },
     },
     "wrf": {
         "area": "Italia",
@@ -128,13 +128,12 @@ DATASETS: Dict[str, DatasetType] = {
                 33.69,
                 2.9875,
             ),
-            "NE": (
-                48.91,
-                22.0125
-            ),
-        }
-    }
+            "NE": (48.91, 22.0125),
+        },
+    },
 }
+
+
 @lru_cache
 def get_multilayer_maps_base_path(
     field: str,
@@ -163,11 +162,11 @@ def get_multilayer_maps_base_path(
         if prefix == "PROB" and run == "12":
             weekday = int(WEEKDAYS[weekday - 1])
         weekday_name = calendar.day_name[weekday]
-        if dataset == 'icon':
+        if dataset == "icon":
             dataset = "ICON_2I_all2km"
         folder = f"{prefix}-{run}-{dataset}.{weekday_name}.web"
     else:
-        if dataset == 'icon':
+        if dataset == "icon":
             dataset = "ICON_2I_all2km"
         folder = f"{prefix}-{run}-{dataset}.web"
 
@@ -179,6 +178,7 @@ def get_multilayer_maps_base_path(
     log.debug(f"base_path: {base_path}")
     log.info(f"base_path: {base_path}")
     return base_path
+
 
 @lru_cache
 def get_base_path(
@@ -208,11 +208,11 @@ def get_base_path(
         if prefix == "PROB" and run == "12":
             weekday = int(WEEKDAYS[weekday - 1])
         weekday_name = calendar.day_name[weekday]
-        if dataset == 'icon':
+        if dataset == "icon":
             dataset = "ICON_2I_all2km"
         folder = f"{prefix}-{run}-{dataset}.{weekday_name}.web"
     else:
-        if dataset == 'icon':
+        if dataset == "icon":
             dataset = "ICON_2I_all2km"
         folder = f"{prefix}-{run}-{dataset}.web"
 
@@ -248,11 +248,15 @@ def get_ready_file(base_path: Path, area: str) -> Optional[Path]:
             "Returning the first one."
         )
     try:
-        ready_files = sorted(ready_files, key=lambda x: datetime.strptime(x.name[:10], "%Y%m%d%H"))
+        ready_files = sorted(
+            ready_files, key=lambda x: datetime.strptime(x.name[:10], "%Y%m%d%H")
+        )
         res = ready_files[-1]
     except Exception as e:
+        log.warning(e)
         res = None
     return res
+
 
 def get_geoserver_ready_file(base_path: Path, area: str) -> Optional[Path]:
     ready_path = base_path.joinpath(area)
@@ -261,7 +265,9 @@ def get_geoserver_ready_file(base_path: Path, area: str) -> Optional[Path]:
     if ready_path.exists():
         [log.info(path) for path in ready_path.iterdir()]
         ready_files = [
-            f for f in ready_path.iterdir() if f.is_file() and ".GEOSERVER.READY" in f.name
+            f
+            for f in ready_path.iterdir()
+            if f.is_file() and ".GEOSERVER.READY" in f.name
         ]
 
     # Check if .READY file exists (if not, images are not ready yet)
@@ -271,7 +277,9 @@ def get_geoserver_ready_file(base_path: Path, area: str) -> Optional[Path]:
 
     log.info(f".READY files found: {ready_files[0].name}")
     try:
-        ready_files = sorted(ready_files, key=lambda x: datetime.strptime(x.name[:10], "%Y%m%d%H"))
+        ready_files = sorted(
+            ready_files, key=lambda x: datetime.strptime(x.name[:10], "%Y%m%d%H")
+        )
         res = ready_files[-1]
     except Exception as e:
         log.warning(f"Error sorting .READY files: {e}")
@@ -281,6 +289,7 @@ def get_geoserver_ready_file(base_path: Path, area: str) -> Optional[Path]:
 
 def check_platform_availability(platform: str) -> bool:
     return DATA_PATH.joinpath(platform).exists()
+
 
 def check_platform_availability_for_dynamic_maps(platform: str) -> bool:
     return WINDY_MULTILAYER_DATA_PATH.joinpath(platform).exists()

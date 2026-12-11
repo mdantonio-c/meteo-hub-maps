@@ -13,6 +13,7 @@ http://<server>:8080/api
 ## API Specifications
 
 The complete OpenAPI specifications are available at:
+
 ```
 GET /api/specs
 ```
@@ -29,17 +30,17 @@ Retrieve the last available map set for a specific run, returning the reference 
 
 **Parameters:**
 
-| Parameter | Type | Required | Values | Description |
-|-----------|------|----------|--------|-------------|
-| `run` | string | Yes | `00`, `12` | Forecast run hour |
-| `res` | string | Yes | `lm2.2`, `lm5`, `WRF_OL`, `WRF_DA_ITA`, `icon` | Model resolution |
-| `field` | string | Yes | `prec1`, `prec3`, `prec6`, `prec12`, `prec24`, `t2m`, `wind`, `cloud`, `pressure`, `cloud_hml`, `humidity`, `snow1`, `snow3`, `snow6`, `snow12`, `snow24`, `percentile`, `probability` | Meteorological field |
-| `area` | string | Yes | `Italia`, `Nord_Italia`, `Centro_Italia`, `Sud_Italia`, `Area_Mediterranea` | Geographic area |
-| `platform` | string | No | `G100`, `leonardo` | Computing platform (auto-detected if not provided) |
-| `level_pe` | string | No | `1`, `10`, `25`, `50`, `70`, `75`, `80`, `90`, `95`, `99` | Percentile level (for `percentile` field) |
-| `level_pr` | string | No | `5`, `10`, `20`, `50` | Probability threshold (for `probability` field) |
-| `weekday` | string | No | `0`-`6` | Day of week (0=Monday) |
-| `env` | string | No | `PROD`, `DEV` | Environment (default: `PROD`) |
+| Parameter  | Type   | Required | Values                                                                                                                                                                                 | Description                                        |
+| ---------- | ------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `run`      | string | Yes      | `00`, `12`                                                                                                                                                                             | Forecast run hour                                  |
+| `res`      | string | Yes      | `lm2.2`, `lm5`, `WRF_OL`, `WRF_DA_ITA`, `icon`                                                                                                                                         | Model resolution                                   |
+| `field`    | string | Yes      | `prec1`, `prec3`, `prec6`, `prec12`, `prec24`, `t2m`, `wind`, `cloud`, `pressure`, `cloud_hml`, `humidity`, `snow1`, `snow3`, `snow6`, `snow12`, `snow24`, `percentile`, `probability` | Meteorological field                               |
+| `area`     | string | Yes      | `Italia`, `Nord_Italia`, `Centro_Italia`, `Sud_Italia`, `Area_Mediterranea`                                                                                                            | Geographic area                                    |
+| `platform` | string | No       | `G100`, `leonardo`                                                                                                                                                                     | Computing platform (auto-detected if not provided) |
+| `level_pe` | string | No       | `1`, `10`, `25`, `50`, `70`, `75`, `80`, `90`, `95`, `99`                                                                                                                              | Percentile level (for `percentile` field)          |
+| `level_pr` | string | No       | `5`, `10`, `20`, `50`                                                                                                                                                                  | Probability threshold (for `probability` field)    |
+| `weekday`  | string | No       | `0`-`6`                                                                                                                                                                                | Day of week (0=Monday)                             |
+| `env`      | string | No       | `PROD`, `DEV`                                                                                                                                                                          | Environment (default: `PROD`)                      |
 
 **Response:** `200 OK`
 
@@ -53,6 +54,7 @@ Retrieve the last available map set for a specific run, returning the reference 
 ```
 
 **Error Responses:**
+
 - `400 Bad Request` - Invalid parameters
 - `404 Not Found` - Map set does not exist
 - `503 Service Unavailable` - Platform unavailable
@@ -67,8 +69,8 @@ Retrieve a specific forecast map image for a given offset.
 
 **Path Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter    | Type   | Description                                |
+| ------------ | ------ | ------------------------------------------ |
 | `map_offset` | string | Time offset (e.g., `0000`, `0012`, `0024`) |
 
 **Query Parameters:** Same as `/api/maps/ready`
@@ -78,6 +80,7 @@ Retrieve a specific forecast map image for a given offset.
 Returns PNG image with `Content-Type: image/png`
 
 **Error Responses:**
+
 - `400 Bad Request` - Invalid parameters
 - `404 Not Found` - Map image does not exist
 
@@ -96,6 +99,7 @@ Retrieve the legend for a specific forecast field.
 Returns PNG image with `Content-Type: image/png`
 
 **Error Responses:**
+
 - `400 Bad Request` - Invalid parameters
 - `404 Not Found` - Legend does not exist
 
@@ -114,14 +118,11 @@ Retrieve a list of available static wind direction GeoTIFF files for the most re
 **Response:** `200 OK`
 
 ```json
-[
-  "wind_direction_00.tif",
-  "wind_direction_01.tif",
-  "..."
-]
+["wind_direction_00.tif", "wind_direction_01.tif", "..."]
 ```
 
 **Error Responses:**
+
 - `404 Not Found` - No `.READY` files found for any run
 
 ---
@@ -136,8 +137,8 @@ Download a specific static wind direction GeoTIFF file from the `wind-direction`
 
 **Path Parameters:**
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
+| Parameter  | Type   | Description                                                  |
+| ---------- | ------ | ------------------------------------------------------------ |
 | `filename` | string | Name of the file to retrieve (e.g., `wind_direction_00.tif`) |
 
 **Response:** `200 OK`
@@ -145,6 +146,7 @@ Download a specific static wind direction GeoTIFF file from the `wind-direction`
 Returns GeoTIFF file with `Content-Type: image/tiff`
 
 **Error Responses:**
+
 - `404 Not Found` - File not found or no `.READY` files found
 
 ---
@@ -159,12 +161,12 @@ Get the last available windy map set or download specific data files.
 
 **Parameters:**
 
-| Parameter | Type | Required | Values | Description |
-|-----------|------|----------|--------|-------------|
-| `dataset` | string | Yes | `lm5`, `lm2.2`, `iff`, `icon` | Dataset identifier |
-| `run` | string | No | `00`, `12` | Forecast run (auto-detected if not provided) |
-| `foldername` | string | No | - | Folder name within the dataset |
-| `filename` | string | No | - | Specific file to download |
+| Parameter    | Type   | Required | Values                        | Description                                  |
+| ------------ | ------ | -------- | ----------------------------- | -------------------------------------------- |
+| `dataset`    | string | Yes      | `lm5`, `lm2.2`, `iff`, `icon` | Dataset identifier                           |
+| `run`        | string | No       | `00`, `12`                    | Forecast run (auto-detected if not provided) |
+| `foldername` | string | No       | -                             | Folder name within the dataset               |
+| `filename`   | string | No       | -                             | Specific file to download                    |
 
 **Response (without foldername/filename):** `200 OK`
 
@@ -187,6 +189,7 @@ Get the last available windy map set or download specific data files.
 **Response (with foldername/filename):** GeoTIFF file download
 
 **Error Responses:**
+
 - `400 Bad Request` - Invalid parameters
 - `404 Not Found` - Dataset or file not found
 
@@ -215,6 +218,7 @@ Retrieve WRF latest metadata using the same response structure used by `/api/win
 ```
 
 **Error Responses:**
+
 - `404 Not Found` - WRF data path not found
 
 ---
@@ -240,11 +244,13 @@ Retrieve information about the latest available seasonal forecast data.
 ```
 
 **Ingestion Status Values:**
+
 - `ingested` - Data successfully processed by GeoServer
 - `ingesting` - Data processing in progress
 - `null` - No data available
 
 **Error Responses:**
+
 - `404 Not Found` - Seasonal data directory not found
 
 ### List Seasonal Boxplot Files
@@ -256,13 +262,11 @@ List all files in the seasonal boxplot folder.
 **Response:** `200 OK`
 
 ```json
-[
-  "file1.json",
-  "file2.json"
-]
+["file1.json", "file2.json"]
 ```
 
 **Error Responses:**
+
 - `404 Not Found` - Boxplot folder not found
 
 ### Get Seasonal Boxplot File
@@ -273,15 +277,16 @@ Retrieve a specific file from the seasonal boxplot folder.
 
 **Path Parameters:**
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `filename` | string | Yes | Name of the file to retrieve |
+| Parameter  | Type   | Required | Description                  |
+| ---------- | ------ | -------- | ---------------------------- |
+| `filename` | string | Yes      | Name of the file to retrieve |
 
 **Response:** `200 OK`
 
 Returns the file content.
 
 **Error Responses:**
+
 - `404 Not Found` - File not found
 
 ---
@@ -309,6 +314,7 @@ Retrieve information about the latest available sub-seasonal forecast data.
 ```
 
 **Response Fields:**
+
 - `from` - Start date of the forecast range (ISO format)
 - `to` - End date of the forecast range (ISO format)
 - `run` - Run date of the forecast (YYYYMMDD)
@@ -316,6 +322,7 @@ Retrieve information about the latest available sub-seasonal forecast data.
 - `meta.pendingImport` - Information about ongoing ingestion (if any)
 
 **Error Responses:**
+
 - `404 Not Found` - Sub-seasonal data directory not found
 
 ---
@@ -330,10 +337,10 @@ Get the last available tiled map set reference time.
 
 **Parameters:**
 
-| Parameter | Type | Required | Values | Description |
-|-----------|------|----------|--------|-------------|
-| `dataset` | string | Yes | `lm5`, `lm2.2`, `iff`, `icon` | Dataset identifier |
-| `run` | string | No | `00`, `12` | Forecast run (auto-detected if not provided) |
+| Parameter | Type   | Required | Values                        | Description                                  |
+| --------- | ------ | -------- | ----------------------------- | -------------------------------------------- |
+| `dataset` | string | Yes      | `lm5`, `lm2.2`, `iff`, `icon` | Dataset identifier                           |
+| `run`     | string | No       | `00`, `12`                    | Forecast run (auto-detected if not provided) |
 
 **Response:** `200 OK`
 
@@ -354,8 +361,57 @@ Get the last available tiled map set reference time.
 ```
 
 **Error Responses:**
+
 - `400 Bad Request` - Invalid parameters
 - `404 Not Found` - No tiles data available
+
+---
+
+## Meteogram Endpoints
+
+### List Available Points
+
+`GET /api/meteograms?dataset=icon&reftime=2026112600`
+
+Both `dataset` and `reftime` are required. `dataset` is the same key used by
+the other maps endpoints (e.g. `icon`); its optional `meteograms` field in
+`DATASETS` (`endpoints/config.py`) is the folder suffix (`icon` -> `ICON_2I`).
+Datasets without that field have no meteograms. The reference time must be a valid `YYYYMMDDHH` value
+with run `00` or `12`.
+Files are read from
+`<WINDY_MULTILAYER_DATA_PATH>/Meteograms-<HH>-ICON_2I/`, alongside the Windy
+directories. Unlike raster directory names, this name has neither `_all2km`
+nor a `.web` suffix. The configured Windy root must expose the directory
+containing these siblings; no DEV/PROD search or alternate-run fallback is used.
+
+The response is a filename-sorted array of `{ "filename": "BO.json", "metadata": {...} }`.
+Only files with `metadata.inside_domain === true` and
+`metadata.run_id === reftime` are included. Metadata preserves the original
+location name/code/region and latitude/longitude, model grid latitude/longitude
+(`model_latitude`, `model_longitude`), model elevation and run information.
+Location codes and regions may be null; retrieve points by filename.
+Forecast series are not included in this index.
+
+- `200 []`: dataset without meteograms, directory absent, empty, or no points for the requested emission.
+- `400`: missing `dataset` or missing/invalid `reftime`.
+- `404`: invalid file paths, including symlinks outside the run directory.
+- `500`: unreadable/malformed JSON or invalid point metadata (logged server-side).
+
+### Get a Point's Forecast Series
+
+`GET /api/meteograms/BO.json?dataset=icon&reftime=2026112600`
+
+Returns the original JSON object containing `metadata`, `valid_time_utc`
+and `data`. Each variable's array is aligned by index with `valid_time_utc`.
+The domain and complete run identifier are checked again at read time:
+datasets without meteograms, missing files, out-of-domain points and
+mismatched emissions return `404`.
+Only JSON files directly within the selected run directory are allowed.
+Invalid parameters and malformed data return `400` and `500`, respectively.
+
+The current meteo-tiles modal implements only the Wind tab, using
+`data.wind_speed_ms` and `data.wind_dir_deg`, not the u/v components.
+See [Tiles Data](./TILES_DATA.md#point-meteograms) for the UI behavior.
 
 ---
 
@@ -369,9 +425,9 @@ Retrieve metadata about the last ingested radar data chunk, including time range
 
 **Path Parameters:**
 
-| Parameter | Type | Required | Values | Description |
-|-----------|------|----------|--------|-------------|
-| `radar_type` | string | Yes | `sri`, `srt` | Type of radar data |
+| Parameter    | Type   | Required | Values       | Description        |
+| ------------ | ------ | -------- | ------------ | ------------------ |
+| `radar_type` | string | Yes      | `sri`, `srt` | Type of radar data |
 
 **Response (with completed import):** `200 OK`
 
@@ -431,21 +487,22 @@ Retrieve metadata about the last ingested radar data chunk, including time range
 
 **Response Fields:**
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `from` | string/null | Start time of the radar data range (ISO 8601 format with Z suffix), null if no data ingested yet |
-| `to` | string/null | End time of the radar data range (ISO 8601 format with Z suffix), null if no data ingested yet |
-| `interval` | string | Time interval between radar frames (always "5m" for 5 minutes) |
-| `meta.lastUpdate` | string/null | Timestamp when the data was last processed by GeoServer (ISO 8601 format with Z suffix) |
-| `meta.pendingImport` | object/null | Information about pending data import, null if no pending import |
-| `meta.pendingImport.status` | string | Import status (always "pending") |
-| `meta.pendingImport.file` | string | Name of the CELERY.CHECKED file detected |
-| `meta.pendingImport.from` | string | Start time of the pending data range (ISO 8601 format) |
-| `meta.pendingImport.to` | string | End time of the pending data range (ISO 8601 format) |
-| `meta.pendingImport.detectedAt` | string | Timestamp when the pending import was detected (ISO 8601 format) |
-| `meta.pendingImport.estimatedFinishSeconds` | string | Estimated seconds until import completion (uses logarithmic scaling: 6s for small batches, up to 14s for large batches) |
+| Field                                       | Type        | Description                                                                                                             |
+| ------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `from`                                      | string/null | Start time of the radar data range (ISO 8601 format with Z suffix), null if no data ingested yet                        |
+| `to`                                        | string/null | End time of the radar data range (ISO 8601 format with Z suffix), null if no data ingested yet                          |
+| `interval`                                  | string      | Time interval between radar frames (always "5m" for 5 minutes)                                                          |
+| `meta.lastUpdate`                           | string/null | Timestamp when the data was last processed by GeoServer (ISO 8601 format with Z suffix)                                 |
+| `meta.pendingImport`                        | object/null | Information about pending data import, null if no pending import                                                        |
+| `meta.pendingImport.status`                 | string      | Import status (always "pending")                                                                                        |
+| `meta.pendingImport.file`                   | string      | Name of the CELERY.CHECKED file detected                                                                                |
+| `meta.pendingImport.from`                   | string      | Start time of the pending data range (ISO 8601 format)                                                                  |
+| `meta.pendingImport.to`                     | string      | End time of the pending data range (ISO 8601 format)                                                                    |
+| `meta.pendingImport.detectedAt`             | string      | Timestamp when the pending import was detected (ISO 8601 format)                                                        |
+| `meta.pendingImport.estimatedFinishSeconds` | string      | Estimated seconds until import completion (uses logarithmic scaling: 6s for small batches, up to 14s for large batches) |
 
 **Error Responses:**
+
 - `400 Bad Request` - Invalid radar type (must be 'sri' or 'srt')
 - `404 Not Found` - No radar data available (no GEOSERVER.READY or CELERY.CHECKED files found)
 
@@ -459,11 +516,13 @@ Retrieve metadata about the last ingested radar data chunk, including time range
 **Examples:**
 
 Get status for SRI (Surface Rain Intensity) radar:
+
 ```bash
 curl "http://localhost:8080/api/radar/sri/status"
 ```
 
 Get status for SRT (Surface Rain Total) radar:
+
 ```bash
 curl "http://localhost:8080/api/radar/srt/status"
 ```
@@ -491,6 +550,7 @@ Get the status and availability of the WW3 dataset.
 ```
 
 **Error Responses:**
+
 - `404 Not Found` - Run not found
 
 ---
@@ -504,14 +564,11 @@ List available WW3 vector files (JSON format).
 **Response:** `200 OK`
 
 ```json
-[
-  "20251203_00.json",
-  "20251203_01.json",
-  "..."
-]
+["20251203_00.json", "20251203_01.json", "..."]
 ```
 
 **Error Responses:**
+
 - `404 Not Found` - Vectors folder not found
 
 ---
@@ -524,16 +581,17 @@ Retrieve the content of a specific WW3 vector file.
 
 **Path Parameters:**
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `zoom` | integer | Yes | Web Mercator zoom level from `0` through `22` |
-| `filename` | string | Yes | Vector file name, for example `14-09-2026-01-00.geojson` |
+| Parameter  | Type    | Required | Description                                              |
+| ---------- | ------- | -------- | -------------------------------------------------------- |
+| `zoom`     | integer | Yes      | Web Mercator zoom level from `0` through `22`            |
+| `filename` | string  | Yes      | Vector file name, for example `14-09-2026-01-00.geojson` |
 
 **Response:** `200 OK`
 
 Returns the JSON content of the vector file.
 
 **Error Responses:**
+
 - `404 Not Found` - File not found
 
 ---
@@ -665,6 +723,7 @@ Start periodic Celery tasks to monitor data directories and trigger GeoServer im
 ```
 
 This creates periodic tasks for:
+
 - Windy data monitoring
 - Seasonal data monitoring
 - Radar data monitoring
@@ -722,6 +781,7 @@ Endpoints may be cached with a 900-second (15-minute) timeout. Cache decorators 
 ### Data Availability
 
 The availability of data depends on:
+
 1. Successful completion of forecast model runs
 2. Data transfer to the server
 3. Processing and creation of `.READY` files
@@ -755,12 +815,14 @@ Retrieve the operator-managed system status and any scheduled maintenance inform
 ```
 
 **Status values:**
+
 - `operational` - All systems functioning normally
 - `maintenance` - Scheduled maintenance in progress or planned
 - `degraded` - System experiencing partial issues
 - `outage` - System unavailable
 
 **Response fields:**
+
 - `status` (string): Current system state
 - `message` (string, optional): Human-readable description
 - `scheduled_start` (string, optional): ISO 8601 timestamp for planned maintenance start
