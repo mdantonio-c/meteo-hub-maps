@@ -122,7 +122,7 @@ class MeteogramsEndpoint(EndpointResource):
                 continue
             content = _read_meteogram(base_path, item.name)
             metadata = content["metadata"]
-            if metadata["inside_domain"] and metadata["run_id"] == reftime:
+            if metadata["run_id"] == reftime:
                 points.append({"filename": item.name, "metadata": metadata})
         return self.response(points)
 
